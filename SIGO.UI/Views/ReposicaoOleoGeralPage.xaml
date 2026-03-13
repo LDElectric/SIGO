@@ -1,0 +1,152 @@
+﻿<Page x:Class="SIGO.UI.Views.ReposicaoOleoGeralPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Reposição LO - Visão Geral do Mês" Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Border Grid.Row="0" Background="#2563EB" Padding="20">
+            <StackPanel>
+                <TextBlock Text="📊 REPOSIÇÃO DE ÓLEO LUBRIFICANTE - VISÃO MENSAL" 
+                           FontSize="24" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Resumo geral: dias × unidades geradoras (1-20)" 
+                           FontSize="14" Foreground="#E0E7FF" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Filtros -->
+        <Border Grid.Row="1" Background="White" Padding="15" BorderBrush="#D1D5DB" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="📅 Mês/Ano:" VerticalAlignment="Center" 
+                           FontWeight="SemiBold" Margin="0,0,10,0"/>
+                <DatePicker Grid.Column="1" x:Name="MonthPicker" SelectedDateChanged="MonthPicker_Changed"
+                            Height="32" VerticalContentAlignment="Center"/>
+
+                <Button Grid.Column="2" Content="Hoje" Margin="15,0,0,0" Click="Today_Click"
+                        Width="80" Height="32" Background="#10B981" Foreground="White" FontWeight="SemiBold"/>
+
+                <Button Grid.Column="3" Content="📋 Ver Detalhes →" Margin="15,0,0,0" Click="GoToDetails_Click"
+                        Height="32" Background="#F59E0B" Foreground="White" FontWeight="SemiBold"/>
+
+                <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="StatusText" Text="Carregando..." VerticalAlignment="Center" 
+                               Foreground="#6B7280" Margin="0,0,15,0"/>
+                    <Button Content="💾 Salvar" Click="Save_Click" Width="100" Height="32"
+                            Background="#2563EB" Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Grid Principal (31 dias × 20 UGs) -->
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <DataGrid x:Name="GeneralGrid" AutoGenerateColumns="False" 
+                      CanUserAddRows="False" CanUserDeleteRows="False"
+                      HeadersVisibility="All" GridLinesVisibility="All"
+                      FontSize="12" RowHeight="30" ColumnHeaderHeight="35"
+                      Background="White" AlternatingRowBackground="#F9FAFB">
+                
+                <!-- Columns: DIA + UG1...UG20 + TOTAL + FLUXÔMETRO -->
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="DIA" Binding="{Binding Dia}" IsReadOnly="True" 
+                                        Width="50" ElementStyle="{StaticResource CenteredCell}"/>
+                    
+                    <!-- UG 1-20 (Editable) -->
+                    <DataGridTextColumn Header="UG-01" Binding="{Binding UG01, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-02" Binding="{Binding UG02, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-03" Binding="{Binding UG03, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-04" Binding="{Binding UG04, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-05" Binding="{Binding UG05, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-06" Binding="{Binding UG06, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-07" Binding="{Binding UG07, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-08" Binding="{Binding UG08, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-09" Binding="{Binding UG09, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-10" Binding="{Binding UG10, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-11" Binding="{Binding UG11, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-12" Binding="{Binding UG12, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-13" Binding="{Binding UG13, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-14" Binding="{Binding UG14, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-15" Binding="{Binding UG15, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-16" Binding="{Binding UG16, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-17" Binding="{Binding UG17, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-18" Binding="{Binding UG18, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-19" Binding="{Binding UG19, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    <DataGridTextColumn Header="UG-20" Binding="{Binding UG20, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="70" ElementStyle="{StaticResource RightAlignCell}"/>
+                    
+                    <!-- Total (Calculado) -->
+                    <DataGridTextColumn Header="TOTAL GERAL" Binding="{Binding TotalGeral, Mode=OneWay, StringFormat=N2}" 
+                                        IsReadOnly="True" Width="90" ElementStyle="{StaticResource BoldRightCell}"/>
+                    
+                    <!-- Fluxômetro (Editável) -->
+                    <DataGridTextColumn Header="FLUXÔMETRO (m³)" Binding="{Binding FluxometroM3, UpdateSourceTrigger=PropertyChanged}" 
+                                        Width="110" ElementStyle="{StaticResource RightAlignCell}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </ScrollViewer>
+
+        <!-- Footer com Totais -->
+        <Border Grid.Row="3" Background="#1F2937" Padding="15">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📌 TOTAIS DO MÊS:" Foreground="White" FontWeight="Bold" Margin="0,0,20,0"/>
+                    <TextBlock x:Name="MonthTotalText" Text="0.00 L" Foreground="#10B981" FontWeight="Bold" FontSize="16"/>
+                </StackPanel>
+                <TextBlock Text="✓ Dados salvos automaticamente" Foreground="#9CA3AF" HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+    </Grid>
+
+    <Page.Resources>
+        <Style x:Key="CenteredCell" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="RightAlignCell" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="0,0,5,0"/>
+        </Style>
+        <Style x:Key="BoldRightCell" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2563EB"/>
+            <Setter Property="Padding" Value="0,0,5,0"/>
+        </Style>
+    </Page.Resources>
+</Page>

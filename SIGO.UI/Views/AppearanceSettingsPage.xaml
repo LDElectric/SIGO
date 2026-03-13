@@ -1,0 +1,80 @@
+﻿<Page x:Class="SIGO.UI.Views.AppearanceSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Configurações de Logomarca"
+      Background="#F5F5F5"
+      ShowsNavigationUI="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#FF8C00" Padding="16,12">
+            <StackPanel>
+                <TextBlock Text="🎨 Configurações de Logomarca"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+                <TextBlock Text="Defina a logomarca usada no RDO e RDO Corporativo"
+                           FontSize="12"
+                           Foreground="#FFE6CC"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24">
+            <StackPanel MaxWidth="800">
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Logomarca da Empresa"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Formatos aceitos: JPG, JPEG e PNG. Logos horizontais ou quadradas são aceitas."
+                                   FontSize="11"
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+                        <Border Background="#FFF7ED" BorderBrush="#FDBA74" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,16">
+                            <TextBlock TextWrapping="Wrap" Foreground="#9A3412" FontSize="11">
+                                <Run Text="Dimensão visual atual no header: 96x96 px."/>
+                                <LineBreak/>
+                                <Run Text="Recomendação para manter exatamente este visual com boa qualidade: logo em 512x512 px, com área útil centralizada e sem margens transparentes."/>
+                            </TextBlock>
+                        </Border>
+
+                        <Border BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                            <Grid Height="110">
+                                <Image x:Name="LogoPreviewImage" Stretch="Uniform"/>
+                                <TextBlock x:Name="NoLogoText"
+                                           Text="Nenhuma logo configurada"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="#9CA3AF"
+                                           FontStyle="Italic"/>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Arquivo selecionado" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="LogoPathTextBox" Height="34" IsReadOnly="True" Margin="0,0,0,12"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Selecionar Logo" Width="150" Height="36" Margin="0,0,8,0" Click="SelectLogoButton_Click"/>
+                            <Button Content="Remover Logo" Width="120" Height="36" Click="RemoveLogoButton_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" Padding="16" BorderThickness="0,1,0,0" BorderBrush="#FFE6CC">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="Voltar" Width="100" Height="34" Margin="0,0,8,0" Click="BackButton_Click"/>
+                <Button Content="Salvar" Width="100" Height="34" Click="SaveButton_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

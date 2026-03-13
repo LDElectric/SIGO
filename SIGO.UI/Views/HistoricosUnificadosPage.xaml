@@ -1,0 +1,162 @@
+﻿<Page x:Class="SIGO.UI.Views.HistoricosUnificadosPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Históricos Consolidados" Background="#F3F4F6" Loaded="Page_Loaded">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABEÇALHO TÍTULO -->
+        <Border Grid.Row="0" Background="White" Padding="16,12" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                <TextBlock Text="📊 HISTÓRICOS CONSOLIDADOS" 
+                           FontSize="16" FontWeight="Bold" Foreground="#1F2937" Margin="0,0,0,4"/>
+                <TextBlock Text="KWH • Horimetro • Fluxometro • Tanques • BAA • BAO • AEB • Separadoras" 
+                           FontSize="11" Foreground="#6B7280"/>
+            </StackPanel>
+        </Border>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- MENU LATERAL -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Vertical" Margin="0">
+                    <!-- Período -->
+                    <Border Background="#F3F4F6" Padding="12,8" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="PERÍODO" FontSize="10" FontWeight="Bold" Foreground="#6B7280" Margin="0,0,0,6"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="De:" FontSize="10" Foreground="#374151" VerticalAlignment="Center" Width="30"/>
+                                <DatePicker x:Name="DataInicioPicker" Width="110" Height="26" FontSize="10"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="Até:" FontSize="10" Foreground="#374151" VerticalAlignment="Center" Width="30"/>
+                                <DatePicker x:Name="DataFimPicker" Width="110" Height="26" FontSize="10"/>
+                            </StackPanel>
+                            <Button Content="Aplicar" Click="FiltrarButton_Click" Width="150" Height="26" 
+                                    Background="#FF8C00" Foreground="White" FontWeight="Bold" FontSize="10"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Tipos de Histórico -->
+                    <Border Background="#F3F4F6" Padding="12,8">
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="TIPOS DE HISTÓRICO" FontSize="10" FontWeight="Bold" Foreground="#6B7280" Margin="0,0,0,8"/>
+
+                            <Button Content="⚡ KWH por UG" Click="TipoKWH_Click" 
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="⏱️ Horimetro por UG" Click="TipoHorimetro_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="💧 Fluxometro" Click="TipoFluxometro_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="🛢️ Tanques" Click="TipoTanques_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="💨 BAA" Click="TipoBAA_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="🔧 BAO" Click="TipoBAO_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="⚙️ AEB" Click="TipoAEB_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="🔄 Separadoras" Click="TipoSeparadoras_Click"
+                                    Background="White" Foreground="#1F2937" Padding="8,6"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Gráficos -->
+                    <Border Background="#F3F4F6" Padding="12,8">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <TextBlock Text="GRÁFICOS" FontSize="10" FontWeight="Bold" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                <Border Background="#FEE2E2" CornerRadius="3" Padding="4,1" Margin="6,0,0,0">
+                                    <TextBlock Text="EM DEV" FontSize="8" FontWeight="Bold" Foreground="#DC2626"/>
+                                </Border>
+                            </StackPanel>
+
+                            <Button Content="📈 Tendência KWH" Click="GraficoTendenciaKWH_Click" 
+                                    Background="White" Foreground="#9CA3AF" Padding="8,6" Opacity="0.6" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="📊 Consumo Horimetro" Click="GraficoConsumoHorimetro_Click"
+                                    Background="White" Foreground="#9CA3AF" Padding="8,6" Opacity="0.6" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="💧 Fluxometro X Tempo" Click="GraficoFluxometroTempo_Click"
+                                    Background="White" Foreground="#9CA3AF" Padding="8,6" Opacity="0.6" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="🛢️ Nível Tanques" Click="GraficoNivelTanques_Click"
+                                    Background="White" Foreground="#9CA3AF" Padding="8,6" Opacity="0.6" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+
+                            <Button Content="💹 Pressão BAA/BAO" Click="GraficoPressaoBaaBAO_Click"
+                                    Background="White" Foreground="#9CA3AF" Padding="8,6" Opacity="0.6" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" BorderThickness="1" BorderBrush="#D1D5DB" FontSize="10"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            </Border>
+
+            <!-- PAINEL DIREITO -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- FILTROS ESPECÍFICOS -->
+                <Border Grid.Row="0" Background="White" Padding="12,8" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+                    <StackPanel x:Name="FilterPanel" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="FilterLabel" Text="Selecione um tipo de histórico" 
+                                   FontSize="11" Foreground="#6B7280" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- DATAGRID -->
+                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" 
+                              Padding="8" Background="#FAFAFA">
+                    <DataGrid x:Name="HistoricoGrid" AutoGenerateColumns="False" 
+                              CanUserAddRows="False" CanUserDeleteRows="False"
+                              HeadersVisibility="All" GridLinesVisibility="All"
+                              FontSize="10" RowHeight="28" ColumnHeaderHeight="34"
+                              Background="White" AlternatingRowBackground="#F9FAFB"
+                              BorderBrush="#D1D5DB" BorderThickness="1">
+                        <DataGrid.Columns>
+                            <!-- Adicionado dinamicamente por tipo -->
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </ScrollViewer>
+
+                <!-- STATUS BAR -->
+                <Border Grid.Row="2" Background="#F3F4F6" Padding="8,6" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+                    <TextBlock x:Name="StatusText" Text="Pronto" Foreground="#6B7280" FontSize="10"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

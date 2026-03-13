@@ -1,0 +1,91 @@
+﻿<Page x:Class="SIGO.UI.Views.EmailRecipientsSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="E-mail Destinatarios"
+      Background="{StaticResource VeryLightOrangeBrush}"
+      ShowsNavigationUI="False">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#FFE6CC" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="E-mail Destinatarios" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryOrangeBrush}"/>
+                <TextBlock Text="Configuração de provider, remetente e listas separadas para RDO e RDO Corporativo" Foreground="#6B7280" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Background="White" BorderBrush="#FFE6CC" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Destinatários RDO" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBox x:Name="RdoEmailInput" Width="280" Height="34" Style="{StaticResource ModernTextBoxStyle}"/>
+                                <Button Content="Adicionar" Width="90" Margin="8,0,0,0" Click="AddRdoRecipient_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                            </StackPanel>
+                            <ListBox x:Name="RdoRecipientsList" Height="180"/>
+                            <Button Content="Remover Selecionado" Margin="0,8,0,0" Height="34" Click="RemoveRdoRecipient_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Destinatários RDO Corporativo" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBox x:Name="CorporateEmailInput" Width="280" Height="34" Style="{StaticResource ModernTextBoxStyle}"/>
+                                <Button Content="Adicionar" Width="90" Margin="8,0,0,0" Click="AddCorporateRecipient_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                            </StackPanel>
+                            <ListBox x:Name="CorporateRecipientsList" Height="180"/>
+                            <Button Content="Remover Selecionado" Margin="0,8,0,0" Height="34" Click="RemoveCorporateRecipient_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Background="White" BorderBrush="#FFE6CC" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Mover entre listas" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Mover selecionado RDO → Corporativo" Width="260" Height="34" Click="MoveRdoToCorporate_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                            <Button Content="Mover selecionado Corporativo → RDO" Width="260" Height="34" Margin="8,0,0,0" Click="MoveCorporateToRdo_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" BorderBrush="#FFE6CC" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Provider de Envio" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="Provider" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="ProviderTypeCombo" Height="34" Width="420">
+                            <ComboBoxItem Content="Outlook Local + Office 365 (Automático)"/>
+                            <ComboBoxItem Content="Office 365 Web (Manual)"/>
+                        </ComboBox>
+                        <TextBlock Text="Remetente: sempre o e-mail do usuário logado." Foreground="#6B7280" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White" BorderBrush="#FFE6CC" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Corpo padrão do e-mail" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <TextBox x:Name="BodyTemplateText" Height="120" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Voltar" Width="120" Height="36" Margin="0,0,8,0" Click="Back_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+            <Button Content="Testar envio" Width="120" Height="36" Margin="0,0,8,0" Click="TestSend_Click" Style="{StaticResource SecondaryButtonStyle}"/>
+            <Button Content="Salvar" Width="120" Height="36" Click="Save_Click" Style="{StaticResource PrimaryButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+</Page>

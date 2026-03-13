@@ -1,0 +1,35 @@
+﻿<Page x:Class="SIGO.UI.Views.FieldReadingsCollectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+      Title="Coleta de Leituras de Campo"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="0,0,0,1" Padding="12,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Vertical" Grid.Column="0">
+                    <TextBlock Text="Coleta de Leituras de Campo (Meia-Noite)" FontSize="16" FontWeight="Bold" Foreground="#111827"/>
+                    <TextBlock x:Name="OperationalDateText" Text="Data operacional: --" FontSize="12" Foreground="#6B7280" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="1">
+                    <Button Content="Atualizar" Width="100" Height="34" Margin="0,0,8,0" Click="Refresh_Click"/>
+                    <Button Content="Imprimir" Width="120" Height="34" Background="#059669" Foreground="White" BorderThickness="0" FontWeight="Bold" Click="Print_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <wv2:WebView2 x:Name="CollectionWebView" Grid.Row="1"/>
+    </Grid>
+</Page>

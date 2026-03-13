@@ -1,0 +1,11 @@
+﻿{
+  "units": [
+    { "status": "Operando", "motivo": "", "previsao": "" },
+    { "status": "Parado", "motivo": "Manutenção programada", "previsao": "2026-02-10" },
+    { "status": "Operando", "motivo": "", "previsao": "" }
+  ],
+  "seguranca": {
+    "dias_ambientais": "3896",
+    "dias_afastamento": "3568"
+  }
+}

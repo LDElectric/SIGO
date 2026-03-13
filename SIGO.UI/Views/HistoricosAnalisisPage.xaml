@@ -1,0 +1,677 @@
+﻿<Page x:Class="SIGO.UI.Views.HistoricosAnalisisPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:oxy="http://oxyplot.org/wpf"
+      Title="Historicos e Analise de Dados"
+      Background="#EEF2F7"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded"
+    SizeChanged="Page_SizeChanged">
+    <Page.Resources>
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderBrush" Value="#D6DEE8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="PageHeaderCard" Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="14,10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="SADO - Matriz Historica e Analise Grafica" FontSize="17" FontWeight="Bold" Foreground="#0F172A"/>
+                    <TextBlock Text="Selecione ativos e metricas para comparar comportamento operacional com leitura tecnica." FontSize="11" Foreground="#475569" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Periodo:" FontSize="11" Foreground="#64748B" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Analise historica" FontSize="11" Foreground="#0F172A" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="AtivosPanelColumn" Width="240"/>
+                <ColumnDefinition x:Name="LeftSpacerColumn" Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="RightSpacerColumn" Width="10"/>
+                <ColumnDefinition x:Name="MetricasPanelColumn" Width="290"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="AtivosSidebar" Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Periodo da Analise" FontSize="11" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="6"/>
+                                    <RowDefinition Height="30"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="De" Foreground="#64748B" FontSize="10" VerticalAlignment="Center"/>
+                                <DatePicker x:Name="DataInicioPicker" Grid.Row="0" Grid.Column="1" Height="28" FontSize="11" Language="pt-BR"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Ate" Foreground="#64748B" FontSize="10" VerticalAlignment="Center"/>
+                                <DatePicker x:Name="DataFimPicker" Grid.Row="2" Grid.Column="1" Height="28" FontSize="11" Language="pt-BR"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Ativos Disponiveis" FontSize="11" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,10"/>
+                            <TreeView x:Name="AtivosTree" BorderThickness="0" Background="Transparent" FontSize="11" Foreground="#334155"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="12">
+                        <StackPanel>
+                            <Button x:Name="AplicarMatrizBtn"
+                                    Content="Gerar Matriz"
+                                    Click="AplicarMatriz_Click"
+                                    Height="34"
+                                    FontSize="12"
+                                    FontWeight="Bold"
+                                    Background="#EA580C"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="AtualizarBtn"
+                                        Grid.Column="0"
+                                        Content="Recarregar"
+                                        Click="Atualizar_Click"
+                                        Height="30"
+                                        Background="#2563EB"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        FontSize="11"
+                                        FontWeight="SemiBold"
+                                        Cursor="Hand"
+                                        ToolTip="Recarregar base de dados"/>
+                                <Button x:Name="ExportarBtn"
+                                        Grid.Column="2"
+                                        Content="Exportar CSV"
+                                        Click="Exportar_Click"
+                                        Height="30"
+                                        Background="#0F766E"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        FontSize="11"
+                                        FontWeight="SemiBold"
+                                        Cursor="Hand"
+                                        ToolTip="Exportar a grade de dados visualizada"/>
+                            </Grid>
+
+                            <Button x:Name="LimparTelaBtn"
+                                    Content="Limpar Tela"
+                                    Click="LimparTela_Click"
+                                    Height="30"
+                                    Margin="0,8,0,0"
+                                    Background="#475569"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    ToolTip="Limpar filtros, selecoes e resultados"/>
+
+                            <TextBlock x:Name="SelecaoCountText"
+                                       Text="Aguardando selecao..."
+                                       FontSize="10"
+                                       Foreground="#64748B"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border x:Name="ViewModeTopBarCard" Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="2" Margin="0,0,8,0">
+                                <UniformGrid Columns="2" Width="280" Height="32">
+                                    <Button x:Name="ModeTabelaBtn"
+                                            Content="Matriz"
+                                            Click="ModeTabelaBtn_Click"
+                                            Margin="1"
+                                            FontSize="11"
+                                            FontWeight="SemiBold"
+                                            Background="#1D4ED8"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            Cursor="Hand"/>
+                                    <Button x:Name="ModeGraficoBtn"
+                                            Content="Graficos"
+                                            Click="ModeGraficoBtn_Click"
+                                            Margin="1"
+                                            FontSize="11"
+                                            FontWeight="SemiBold"
+                                            Background="Transparent"
+                                            Foreground="#334155"
+                                            BorderThickness="0"
+                                            Cursor="Hand"/>
+                                </UniformGrid>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <WrapPanel x:Name="MainTopActionsBar" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <StackPanel x:Name="DataGranularityContainer" Orientation="Horizontal" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <TextBlock Text="Modo de Serie:" VerticalAlignment="Center" FontSize="10" Foreground="#334155" Margin="0,0,6,0"/>
+                                <ComboBox x:Name="DataGranularityCombo"
+                                      Width="140"
+                                      Height="28"
+                                      SelectionChanged="DataGranularityCombo_SelectionChanged"
+                                      SelectedIndex="0"
+                                      FontSize="10"
+                                      ToolTip="Diario usa snapshots consolidados. Horario usa somente dados importados dos CSV.">
+                                    <ComboBoxItem Content="Diario"/>
+                                    <ComboBoxItem Content="Horario (CSV)"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <Button x:Name="ResetZoomBtn"
+                                Content="Reset Zoom"
+                                Click="ResetZoomBtn_Click"
+                                Height="28"
+                                Padding="10,2"
+                                Margin="0,0,6,0"
+                                Background="#1E293B"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontSize="10"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"
+                                ToolTip="Restaurar zoom e pan"/>
+                            <Button x:Name="SeriesColorBtn"
+                                Content="Cores"
+                                Click="SeriesColorBtn_Click"
+                                Height="28"
+                                Padding="10,2"
+                                Margin="0,0,6,0"
+                                Background="#E0F2FE"
+                                BorderBrush="#7DD3FC"
+                                Foreground="#0C4A6E"
+                                FontSize="10"
+                                FontWeight="SemiBold"
+                                ToolTip="Personalizar cor das curvas"/>
+                            <Button x:Name="ExportarGraficoPngBtn"
+                                Content="Exportar PNG"
+                                Click="ExportarGraficoPng_Click"
+                                Height="28"
+                                Padding="10,2"
+                                Margin="0,0,6,0"
+                                Background="#0F766E"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontSize="10"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"
+                                ToolTip="Exportar grafico para relatorio"/>
+                            <Button x:Name="ToggleMetricasBtn"
+                                Content="Ocultar Metricas"
+                                Click="ToggleMetricasBtn_Click"
+                                Height="28"
+                                Padding="10,2"
+                                Background="#F1F5F9"
+                                BorderBrush="#CBD5E1"
+                                Foreground="#334155"
+                                FontSize="10"
+                                FontWeight="SemiBold"/>
+                            </WrapPanel>
+
+                            <TextBlock x:Name="HourlyModeWarningText"
+                                   Text="Este modo exibe apenas dados importados dos CSV."
+                                   FontSize="10"
+                                   Foreground="#7C2D12"
+                                   Margin="0,4,0,0"
+                                   Visibility="Collapsed"
+                                   HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1">
+                        <Grid x:Name="GradeTabelaContainer" Visibility="Visible">
+                            <Grid x:Name="ComparisonGridRoot">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="ComparisonPrimaryColumn" Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition x:Name="ComparisonCrossColumn" Width="0"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border x:Name="PrimaryTableBorder" Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <Border Grid.Row="0" Background="#EEF6FF" BorderBrush="#D6DEE8" BorderThickness="0,0,0,1" Padding="10,8">
+                                            <TextBlock x:Name="PrimaryTableTitleText" Text="Tabela Principal" FontSize="12" FontWeight="Bold" Foreground="#1E3A8A"/>
+                                        </Border>
+                                        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                            <DataGrid x:Name="MatrizGrid"
+                                                      AutoGenerateColumns="False"
+                                                      CanUserAddRows="False"
+                                                      CanUserDeleteRows="False"
+                                                      CanUserSortColumns="False"
+                                                      HeadersVisibility="All"
+                                                      GridLinesVisibility="All"
+                                                      FontSize="11"
+                                                      RowHeight="26"
+                                                      ColumnHeaderHeight="34"
+                                                      Background="White"
+                                                      AlternatingRowBackground="#F8FBFF"
+                                                      BorderThickness="0">
+                                                <DataGrid.Columns/>
+                                            </DataGrid>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="CrossTableBorder" Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="0" Visibility="Collapsed">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <Border Grid.Row="0" Background="#F5F3FF" BorderBrush="#D6DEE8" BorderThickness="0,0,0,1" Padding="10,8">
+                                            <TextBlock Text="Tabela Cruzada" FontSize="12" FontWeight="Bold" Foreground="#5B21B6"/>
+                                        </Border>
+                                        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                            <DataGrid x:Name="MatrizGridCross"
+                                                      AutoGenerateColumns="False"
+                                                      CanUserAddRows="False"
+                                                      CanUserDeleteRows="False"
+                                                      CanUserSortColumns="False"
+                                                      HeadersVisibility="All"
+                                                      GridLinesVisibility="All"
+                                                      FontSize="11"
+                                                      RowHeight="26"
+                                                      ColumnHeaderHeight="34"
+                                                      Background="White"
+                                                      AlternatingRowBackground="#FCFAFF"
+                                                      BorderThickness="0">
+                                                <DataGrid.Columns/>
+                                            </DataGrid>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <Grid x:Name="GradeGraficoContainer" Visibility="Collapsed">
+                            <Border x:Name="GraficoExportRoot" Style="{StaticResource CardBorderStyle}" Padding="8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="330"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10">
+                                        <ScrollViewer x:Name="GraphAnalysisToolbar"
+                                                      HorizontalScrollBarVisibility="Disabled"
+                                                      VerticalScrollBarVisibility="Auto"
+                                                      CanContentScroll="False">
+                                            <StackPanel>
+                                                <Border x:Name="GraphModeSwitchBar"
+                                                        Background="#F1F5F9"
+                                                        BorderBrush="#CBD5E1"
+                                                        BorderThickness="1"
+                                                        CornerRadius="8"
+                                                        Padding="2"
+                                                        Margin="0,0,0,8"
+                                                        Visibility="Collapsed">
+                                                    <UniformGrid Columns="2" Height="32">
+                                                        <Button x:Name="GraphSideModeTabelaBtn"
+                                                                Content="Matriz"
+                                                                Click="ModeTabelaBtn_Click"
+                                                                Margin="1"
+                                                                FontSize="11"
+                                                                FontWeight="SemiBold"
+                                                                Background="Transparent"
+                                                                Foreground="#334155"
+                                                                BorderThickness="0"
+                                                                Cursor="Hand"/>
+                                                        <Button x:Name="GraphSideModeGraficoBtn"
+                                                                Content="Graficos"
+                                                                Click="ModeGraficoBtn_Click"
+                                                                Margin="1"
+                                                                FontSize="11"
+                                                                FontWeight="SemiBold"
+                                                                Background="#1D4ED8"
+                                                                Foreground="White"
+                                                                BorderThickness="0"
+                                                                Cursor="Hand"/>
+                                                    </UniformGrid>
+                                                </Border>
+
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="8"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Button x:Name="AddGraphSeriesBtn"
+                                                            Grid.Column="0"
+                                                            Content="Adicionar Ativo/Metrica"
+                                                            Click="AddGraphSeriesBtn_Click"
+                                                            Height="28"
+                                                            FontSize="10"
+                                                            FontWeight="SemiBold"
+                                                            Background="#2563EB"
+                                                            Foreground="White"
+                                                            BorderThickness="0"
+                                                            Cursor="Hand"
+                                                            ToolTip="Adicionar serie compativel ao grafico"/>
+
+                                                    <Button x:Name="ClearGraphOnlyBtn"
+                                                            Grid.Column="2"
+                                                            Content="Limpar Grafico"
+                                                            Click="ClearGraphOnlyBtn_Click"
+                                                            Height="28"
+                                                            FontSize="10"
+                                                            FontWeight="SemiBold"
+                                                            Background="#475569"
+                                                            Foreground="White"
+                                                            BorderThickness="0"
+                                                            Cursor="Hand"
+                                                            ToolTip="Limpar apenas o grafico atual"/>
+                                                </Grid>
+
+                                                <TextBlock Text="Periodo do Grafico" FontSize="10" Foreground="#334155" Margin="0,0,0,4"/>
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="34"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="30"/>
+                                                        <RowDefinition Height="6"/>
+                                                        <RowDefinition Height="30"/>
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="De" Foreground="#64748B" FontSize="10" VerticalAlignment="Center"/>
+                                                    <DatePicker x:Name="GraphDataInicioPicker" Grid.Row="0" Grid.Column="1" Height="28" FontSize="10" Language="pt-BR"/>
+                                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Ate" Foreground="#64748B" FontSize="10" VerticalAlignment="Center"/>
+                                                    <DatePicker x:Name="GraphDataFimPicker" Grid.Row="2" Grid.Column="1" Height="28" FontSize="10" Language="pt-BR"/>
+                                                </Grid>
+
+                                                <Button x:Name="ApplyGraphPeriodButton"
+                                                        Content="Gerar Grafico com Periodo"
+                                                        Click="ApplyGraphPeriodButton_Click"
+                                                        Height="28"
+                                                        FontSize="10"
+                                                        FontWeight="SemiBold"
+                                                        Background="#0F766E"
+                                                        Foreground="White"
+                                                        BorderThickness="0"
+                                                        Cursor="Hand"
+                                                        Margin="0,0,0,8"
+                                                        ToolTip="Gera o grafico com o periodo selecionado neste painel"/>
+
+                                                <TextBlock Text="Ajustes do Grafico" FontSize="12" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,8"/>
+
+                                                <TextBlock Text="Tipo de analise" FontSize="10" Foreground="#334155" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="AnalysisModeCombo"
+                                                          Height="28"
+                                                          SelectionChanged="AnalysisOptions_Changed"
+                                                          FontSize="10"
+                                                          ToolTip="Escolha o tipo de analise grafica">
+                                                    <ComboBoxItem Content="Comparar series no tempo"/>
+                                                    <ComboBoxItem Content="Comparar tendencias (Base 100)"/>
+                                                    <ComboBoxItem Content="Correlacao entre duas series"/>
+                                                </ComboBox>
+
+                                                <TextBlock Text="Escala" FontSize="10" Foreground="#334155" Margin="0,10,0,4"/>
+                                                <ComboBox x:Name="AxisModeCombo"
+                                                          Height="28"
+                                                          SelectionChanged="AnalysisOptions_Changed"
+                                                          FontSize="10"
+                                                          ToolTip="Como organizar os eixos do grafico">
+                                                    <ComboBoxItem Content="Automatico"/>
+                                                    <ComboBoxItem Content="Escala unica"/>
+                                                    <ComboBoxItem Content="Escalas separadas"/>
+                                                </ComboBox>
+
+                                                <TextBlock Text="Alinhamento de dados" FontSize="10" Foreground="#334155" Margin="0,10,0,4"/>
+                                                <ComboBox x:Name="DataJoinModeCombo"
+                                                          Height="28"
+                                                          SelectionChanged="AnalysisOptions_Changed"
+                                                          FontSize="10"
+                                                          ToolTip="Como alinhar os pontos de X e Y para comparacao">
+                                                    <ComboBoxItem Content="Somente pontos em comum"/>
+                                                    <ComboBoxItem Content="Manter toda linha do tempo"/>
+                                                </ComboBox>
+
+                                                <StackPanel x:Name="SeriesComparePanel" Orientation="Vertical" Margin="0,10,0,0" Visibility="Collapsed">
+                                                    <TextBlock Text="Serie X" FontSize="10" Foreground="#334155" Margin="0,0,0,4"/>
+                                                    <ComboBox x:Name="CompareSeriesXCombo"
+                                                              Height="28"
+                                                              SelectionChanged="AnalysisOptions_Changed"
+                                                              DisplayMemberPath="Label"
+                                                              SelectedValuePath="ColumnName"
+                                                              FontSize="10"/>
+                                                    <TextBlock Text="Serie Y" FontSize="10" Foreground="#334155" Margin="0,10,0,4"/>
+                                                    <ComboBox x:Name="CompareSeriesYCombo"
+                                                              Height="28"
+                                                              SelectionChanged="AnalysisOptions_Changed"
+                                                              DisplayMemberPath="Label"
+                                                              SelectedValuePath="ColumnName"
+                                                              FontSize="10"/>
+                                                </StackPanel>
+
+                                                <StackPanel Orientation="Vertical" Margin="0,12,0,0">
+                                                    <CheckBox x:Name="DeltaRulerToggle"
+                                                              Content="Regua Delta"
+                                                              FontSize="10"
+                                                              Margin="0,0,0,6"
+                                                              Checked="ToolToggle_Changed"
+                                                              Unchecked="ToolToggle_Changed"/>
+                                                    <CheckBox x:Name="CrosshairToggle"
+                                                              Content="Mira"
+                                                              IsChecked="True"
+                                                              FontSize="10"
+                                                              Margin="0,0,0,8"
+                                                              Checked="ToolToggle_Changed"
+                                                              Unchecked="ToolToggle_Changed"/>
+
+                                                    <StackPanel x:Name="ReferenceLinesPanel" Margin="0,0,0,0" Visibility="Collapsed">
+                                                        <TextBlock Text="Linhas de Referencia" Foreground="#334155" FontSize="10" Margin="0,0,0,4"/>
+                                                        <StackPanel x:Name="ReferenceLinesContainer" Orientation="Vertical"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </ScrollViewer>
+                                    </Border>
+
+                                    <Grid Grid.Column="2">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0">
+                                            <oxy:PlotView x:Name="MatrizPlot"
+                                                          Visibility="Collapsed"
+                                                          MinHeight="680"
+                                                          HorizontalAlignment="Stretch"
+                                                          VerticalAlignment="Stretch"
+                                                          Margin="0"/>
+                                            <TextBlock x:Name="GraficoVazioText"
+                                                       Text="Gere a matriz para visualizar o grafico."
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="14"
+                                                       Foreground="#94A3B8"
+                                                       Panel.ZIndex="2"/>
+                                        </Grid>
+
+                                        <Border x:Name="InChartLegendBorder"
+                                                Grid.Row="1"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Top"
+                                                Margin="0,2,0,0"
+                                                Padding="0"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Visibility="Collapsed">
+                                            <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+                                                <UniformGrid x:Name="InChartLegendPanel" HorizontalAlignment="Left"/>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="10,8" Margin="0,8,0,0">
+                    <Grid>
+                        <TextBlock x:Name="TabelaStatusText" Text="Aguardando..." Foreground="#475569" FontSize="11" HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="TabelaSummaryText" Text="-" Foreground="#475569" FontSize="11" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border Grid.Column="4" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="12,10">
+                        <TextBlock Text="Selecao de Metricas" FontSize="12" FontWeight="Bold" Foreground="#334155"/>
+                    </Border>
+
+                    <TextBlock x:Name="EntidadeAtivaText" Grid.Row="1" Text="Selecione um ativo..." FontSize="12" FontWeight="SemiBold" Foreground="#334155" Margin="12,10,12,8" TextWrapping="Wrap"/>
+
+                    <CheckBox x:Name="SelectAllMetricasCheckBox"
+                              Grid.Row="2"
+                              Content="Selecionar todas as metricas"
+                              FontSize="11"
+                              FontWeight="SemiBold"
+                              Margin="12,0,12,10"
+                              Checked="SelectAllMetricasCheckBox_Checked"
+                              Unchecked="SelectAllMetricasCheckBox_Unchecked"/>
+
+                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="12,0,12,0">
+                        <StackPanel x:Name="MetricasContainer"/>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="4" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="12">
+                        <StackPanel>
+                            <Button x:Name="AddCrossMetricBtn"
+                                    Content="Cruzar Dados"
+                                    Click="AddCrossMetric_Click"
+                                    Height="34"
+                                    Background="#2563EB"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontWeight="Bold"
+                                    FontSize="11"
+                                    Cursor="Hand"
+                                    ToolTip="Adicionar metrica de outra entidade para comparacao"/>
+
+                            <TextBlock Text="Cruzamentos ativos"
+                                       Margin="0,10,0,6"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#334155"/>
+
+                            <ListBox x:Name="CrossMetricsList"
+                                     Height="96"
+                                     DisplayMemberPath="Label"
+                                     SelectionChanged="CrossMetricsList_SelectionChanged"
+                                     FontSize="10"
+                                     BorderBrush="#CBD5E1"
+                                     Background="White"/>
+
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="RemoveCrossMetricBtn"
+                                        Grid.Column="0"
+                                        Content="Remover selecionado"
+                                        Click="RemoveCrossMetricBtn_Click"
+                                        Height="28"
+                                        FontSize="10"
+                                        Background="#F8FAFC"
+                                        BorderBrush="#CBD5E1"
+                                        Foreground="#334155"
+                                        IsEnabled="False"/>
+
+                                <Button x:Name="ClearCrossMetricsBtn"
+                                        Grid.Column="2"
+                                        Content="Limpar cruzamentos"
+                                        Click="ClearCrossMetricsBtn_Click"
+                                        Height="28"
+                                        FontSize="10"
+                                        Background="#F8FAFC"
+                                        BorderBrush="#CBD5E1"
+                                        Foreground="#334155"
+                                        IsEnabled="False"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

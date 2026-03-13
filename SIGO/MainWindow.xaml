@@ -1,0 +1,25 @@
+<Window x:Class="SIGO.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SIGO - Sistema Integrado de Gestão Operacional" 
+    
+    ShowInTaskbar="True"
+        WindowState="Maximized"
+        Background="{StaticResource VeryLightOrangeBrush}"
+        MinWidth="1024"
+        MinHeight="768">
+    <Window.InputBindings>
+        <KeyBinding Command="ApplicationCommands.Undo" Modifiers="Control" Key="Z"/>
+        <KeyBinding Command="ApplicationCommands.Redo" Modifiers="Control" Key="Y"/>
+    </Window.InputBindings>
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Undo" CanExecute="Undo_CanExecute" Executed="Undo_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Redo" CanExecute="Redo_CanExecute" Executed="Redo_Executed"/>
+    </Window.CommandBindings>
+
+    <Grid>
+        <!-- Conteúdo Principal -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SIGO.Auth</AssemblyName>
+    <RootNamespace>SIGO.Auth</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SIGO.Core\\SIGO.Core.csproj" />
+    <ProjectReference Include="..\SIGO.Data\\SIGO.Data.csproj" />
+  </ItemGroup>
+
+</Project>

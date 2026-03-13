@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SIGO.Data</AssemblyName>
+    <RootNamespace>SIGO.Data</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SIGO.Core\\SIGO.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Data.SQLite" Version="1.0.118.0" />
+    <PackageReference Include="Dapper" Version="2.1.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="DBDiagnostic\Program.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,90 @@
+﻿<Page x:Class="SIGO.UI.Views.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Login - SIGO"
+      Background="{StaticResource VeryLightOrangeBrush}"
+      ShowsNavigationUI="False">
+    
+    <Grid>
+        <!-- Fundo com gradiente sutil ou cor sólida -->
+        <Border Background="{StaticResource VeryLightOrangeBrush}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="450">
+                
+                <!-- Card de Login -->
+                <Border Background="White" 
+                        CornerRadius="20" 
+                        Padding="40" 
+                        BorderBrush="{StaticResource PrimaryOrangeBrush}" 
+                        BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="30" Color="Gray" Opacity="0.2" ShadowDepth="5"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <!-- Cabeçalho -->
+                        <TextBlock Text="SIGO" 
+                                   FontSize="36" 
+                                   FontWeight="Bold" 
+                                   Foreground="{StaticResource PrimaryOrangeBrush}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,5"/>
+                        
+                        <TextBlock Text="Sistema Integrado de Gestão Operacional" 
+                                   FontSize="16" 
+                                   Foreground="{StaticResource DarkGrayBrush}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,30"
+                                   Opacity="0.8"/>
+
+                        <!-- Campo de usuário -->
+                        <TextBlock Text="USUÁRIO" 
+                                   FontSize="12" 
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource DarkGrayBrush}"
+                                   Margin="2,0,0,5"/>
+                        <TextBox x:Name="UsernameInput" 
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 Margin="0,0,0,20"/>
+                        
+                        <!-- Campo de senha -->
+                        <TextBlock Text="SENHA" 
+                                   FontSize="12" 
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource DarkGrayBrush}"
+                                   Margin="2,0,0,5"/>
+                        <PasswordBox x:Name="PasswordInput" 
+                                     Style="{StaticResource ModernPasswordBoxStyle}"
+                                     Margin="0,0,0,30"/>
+                        
+                        <Button Content="ENTRAR NO SISTEMA" 
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Height="45"
+                                FontSize="14"
+                                FontWeight="Bold"
+                                IsDefault="True"
+                                Click="LoginButton_Click"/>
+                        
+                        <!-- Mensagem de erro -->
+                        <TextBlock x:Name="ErrorMessage" 
+                                   Text="" 
+                                   Foreground="#E74C3C"
+                                   FontSize="12"
+                                   Margin="0,15,0,0"
+                                   HorizontalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Rodapé -->
+                <TextBlock x:Name="LoginFooterCompanyText"
+                           Text="© 2026 SIGO - Todos os direitos reservados" 
+                           FontSize="11" 
+                           Foreground="{StaticResource DarkGrayBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,30,0,0"
+                           Opacity="0.6"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

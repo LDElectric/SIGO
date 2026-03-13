@@ -1,0 +1,476 @@
+﻿<Page x:Class="SIGO.UI.Views.OperationalSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Configurações Operacionais"
+      Background="#F5F5F5"
+      ShowsNavigationUI="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#FF8C00" Padding="16,12">
+            <StackPanel>
+                <TextBlock Text="⚙️ Configurações Operacionais" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+                <TextBlock Text="Parâmetros técnicos usados nos cálculos e relatórios" 
+                           FontSize="12" 
+                           Foreground="#FFE6CC"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24">
+            <StackPanel MaxWidth="800">
+                
+                <!-- Seção: Unidades de Medida -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="📊 Unidades de Medida" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Defina as unidades de medida usadas em todo o sistema (relatórios, gráficos, leituras, etc.)" 
+                                   FontSize="11" 
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Unidade de Energia" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Usada em geração, potência média, etc." FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <ComboBox x:Name="EnergyUnitCombo" Height="36" VerticalContentAlignment="Center" SelectionChanged="EnergyUnitCombo_SelectionChanged">
+                                    <ComboBoxItem>MW (Megawatt)</ComboBoxItem>
+                                    <ComboBoxItem>kW (Kilowatt)</ComboBoxItem>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Unidade de Consumo de Combustível" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Usada em SFOC, consumo específico, etc." FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <ComboBox x:Name="FuelUnitCombo" Height="36" VerticalContentAlignment="Center" SelectionChanged="FuelUnitCombo_SelectionChanged">
+                                    <ComboBoxItem>kg/MW (Quilograma por Megawatt)</ComboBoxItem>
+                                    <ComboBoxItem>g/kW (Grama por Kilowatt)</ComboBoxItem>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="⚠️ Estas configurações afetam todo o sistema, incluindo relatórios, gráficos e telas de leitura." 
+                                   FontSize="10" 
+                                   Foreground="#F59E0B"
+                                   FontStyle="Italic"
+                                   Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Seção: Parâmetros de Projeto (Globais) -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="⚙️ Parâmetros de Projeto (Globais)" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Valores técnicos globais usados como referência para os indicadores de eficiência da usina." 
+                                   FontSize="11" 
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Potência Nominal das UGs" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Potência nominal de projeto das UGs (valor unitário por UG)" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="PotenciaGlobalTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="kW" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Consumo Idel das UGs" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Fluxo de combustível de projeto das UGs (valor unitário por UG)" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ConsumoIdealGlobalTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="kg/h" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Seção: Óleo Lubrificante -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="🛢️ Óleo Lubrificante" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,16"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Nível Máximo do Carter" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Valor máximo operacional (cm)" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="NivelMaxCarterTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="cm" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Nível Mínimo do Carter" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Valor mínimo operacional (cm)" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="NivelMinCarterTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="cm" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,16,0,0">
+                            <TextBlock Text="Fator de Conversão (cm → Litros)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Quantos litros equivalem a 1 cm de variação" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="250"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="FatorCmLitrosTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="L/cm" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Seção: Combustível -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="⛽ Densidade do Combustível" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Parâmetros de densidade usados nas conversões de volume e massa." 
+                                   FontSize="11" 
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Densidade LFO/Diesel" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Padrao inicial: 0.85 kg/dm3" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="DensidadeLFOTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="kg/dm3" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280" FontSize="10"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Densidade HFO" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Padrao inicial: 0.96 kg/dm3" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="DensidadeHFOTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="kg/dm3" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280" FontSize="10"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Densidade Oleo Lubrificante" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Padrao inicial: 0.90 kg/dm3" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="DensidadeLubrificanteTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="kg/dm3" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280" FontSize="10"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Densidade Borra" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock Text="Padrao inicial: 0.98 kg/dm3" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="DensidadeBorraTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="kg/dm3" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280" FontSize="10"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Seção: Tanques (Lastro) -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="🗃️ Lastro de Tanques" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Volume não utilizável (lastro técnico) - valores em m³" 
+                                   FontSize="11" 
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+
+                        <!-- Primeira linha -->
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="HFO Tanque 1" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="LastroHFOTanque1TextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="m³" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="HFO Tanque 2" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="LastroHFOTanque2TextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="m³" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="HFO Tanque Intermediário" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="LastroHFOTanqueInterTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="m³" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Segunda linha -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="HFO Tanque Diário" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="LastroHFOTanqueDiarioTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="m³" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Tanque LFO (Diesel)" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="LastroLFOTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="m³" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Seção: Energia Térmica (Heat Rate) -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="🔥 Energia Térmica (Heat Rate)" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Poder Calorífico Inferior (PCI) afeta cálculos de Eficiência Energética e Fator de Degradação." 
+                                   FontSize="11" 
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+
+                        <StackPanel MaxWidth="300" HorizontalAlignment="Left">
+                            <TextBlock Text="Poder Calorífico Inferior (PCI)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Padrão de referência da Usina: ~40.97 MJ/kg" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="PciTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="MJ/kg" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Seção: SFOC (Specific Fuel Oil Consumption) -->
+                <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="📊 Limites SFOC (Consumo Específico de Combustível)" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FF8C00"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="SFOC = (Consumo kg × 1000) / Geração kWh [kg/MWh] | Se SFOC > Limite → exibe &quot;n/a&quot;" 
+                                   FontSize="11" 
+                                   Foreground="#6B7280"
+                                   Margin="0,0,0,16"/>
+
+                        <StackPanel MaxWidth="400" HorizontalAlignment="Left">
+                            <TextBlock Text="Limite SFOC Padrão (todas as UGs)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Se uma UG não tiver limite específico, usa este valor" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="SfocLimitPadraoTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="kg/MWh" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel MaxWidth="400" HorizontalAlignment="Left" Margin="0,12,0,0">
+                            <TextBlock Text="Limite SFOC Acumulado (todas as UGs)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Usado na validação do SFOC acumulado mensal" FontSize="11" Foreground="#6B7280" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="SfocLimitAcumuladoTextBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="kg/MWh" VerticalAlignment="Center" Margin="8,0,0,0" Foreground="#6B7280"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <TextBlock Text="Nota: Você pode ajustar limites específicos por motor editando diretamente na coluna de configuração" 
+                                   FontSize="10" 
+                                   Foreground="#9CA3AF"
+                                   FontStyle="Italic"
+                                   Margin="0,16,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Informações adicionais -->
+                <Border Background="#FFF3E0" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="ℹ️ Informação Importante" FontWeight="Bold" Foreground="#F57C00" Margin="0,0,0,8"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#E65100" FontSize="12">
+                            <Run Text="Alterações nesses parâmetros afetarão:"/><LineBreak/>
+                            <Run Text="• Cálculos de reposição de óleo lubrificante"/><LineBreak/>
+                            <Run Text="• Conversões de volume e massa em relatórios"/><LineBreak/>
+                            <Run Text="• Textos informativos no RDO"/><LineBreak/>
+                            <Run Text="• Volumes úteis de tanques"/><LineBreak/>
+                            <Run Text="• Validação de limites SFOC por UG"/><LineBreak/><LineBreak/>
+                            <Run Text="Última atualização: " FontWeight="SemiBold"/><Run x:Name="LastUpdateText" Text="Nunca"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="White" Padding="16" BorderBrush="#D1D5DB" BorderThickness="0,1,0,0">
+            <Grid>
+                <Button Content="← Voltar" Click="BackButton_Click"
+                        Background="#E5E7EB" Foreground="#374151" FontWeight="Bold"
+                        Padding="16,8" HorizontalAlignment="Left"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="StatusText" Text="" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="#6B7280"/>
+                    <Button Content="💾 Salvar Configurações" Click="SaveButton_Click"
+                            Background="#FF8C00" Foreground="White" FontWeight="Bold"
+                            Padding="20,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

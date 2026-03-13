@@ -1,0 +1,156 @@
+﻿<Page x:Class="SIGO.UI.Views.HeatRateHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Histórico de Heat Rate e Eficiência"
+      Background="{StaticResource VeryLightOrangeBrush}"
+      ShowsNavigationUI="False">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titulo -->
+        <Border Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="📈" FontSize="24" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Histórico de Performance Energética (Heat Rate)" 
+                           FontSize="24" FontWeight="Bold" Foreground="#333333" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Filtros -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="16" Margin="0,0,0,16" BorderBrush="#DDDDDD" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Data Inicial" FontWeight="Bold" Foreground="#666" Margin="0,0,0,4"/>
+                    <DatePicker x:Name="DpStartDate" Width="120"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,16,0">
+                    <TextBlock Text="Data Final" FontWeight="Bold" Foreground="#666" Margin="0,0,0,4"/>
+                    <DatePicker x:Name="DpEndDate" Width="120"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,16,0">
+                    <TextBlock Text="Unidades Geradoras" FontWeight="Bold" Foreground="#666" Margin="0,0,0,4"/>
+                    <!-- Simulando um combobox/listbox com seleção múltipla, usaremos ListBox para WPF simples -->
+                    <ListBox x:Name="LstEngines" SelectionMode="Multiple" Height="60" Width="100" BorderBrush="#DDDDDD">
+                        <ListBoxItem Content="Todos" IsSelected="True"/>
+                        <ListBoxItem Content="UG1"/>
+                        <ListBoxItem Content="UG2"/>
+                        <ListBoxItem Content="UG3"/>
+                        <ListBoxItem Content="UG4"/>
+                    </ListBox>
+                </StackPanel>
+
+                <Button x:Name="BtnSearch" Grid.Column="3" Content="🔍 Buscar" Width="100" Height="35" 
+                        Background="#FF8C00" Foreground="White" FontWeight="Bold" Cursor="Hand"
+                        VerticalAlignment="Bottom" Click="BtnSearch_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Tabela (DataGrid) -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="2" BorderBrush="#DDDDDD" BorderThickness="1">
+            <DataGrid x:Name="DgHistory" AutoGenerateColumns="False" IsReadOnly="True" 
+                      HeadersVisibility="Column" AlternatingRowBackground="#F9F9F9"
+                      RowHeight="30" ColumnHeaderHeight="35">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Data" Binding="{Binding Data, StringFormat=dd/MM/yyyy}" Width="90">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Motores" Binding="{Binding MotorDisplay}" Width="90"/>
+
+                    <DataGridTextColumn Header="Consumo Específico&#x0a;FEEDER (g/kWh)" Binding="{Binding SfocFeeder_g, StringFormat=N2}" Width="140">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0,0,10,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Heat Rate&#x0a;FEEDER (kcal/kWh)" Binding="{Binding HeatRateFeeder, StringFormat=N0}" Width="140">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0,0,10,0"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Consumo Específico&#x0a;MOTORES (g/kWh)" Binding="{Binding SfocMotores_g, StringFormat=N2}" Width="140">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0,0,10,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Heat Rate&#x0a;MOTORES (kcal/kWh)" Binding="{Binding HeatRateMotores, StringFormat=N0}" Width="140">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0,0,10,0"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="PCI&#x0a;(MJ/kg)" Binding="{Binding Pci, StringFormat=N2}" Width="80">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Fator Degradação" Binding="{Binding FatorDegradacaoDisplay}" Width="120">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="HR Garantido&#x0a;(kcal/kWh)" Binding="{Binding HeatRateGarantido, StringFormat=N0}" Width="110">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0,0,10,0"/>
+                                <Setter Property="Foreground" Value="#2980B9"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,314 @@
+﻿<Page x:Class="SIGO.UI.Views.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:SIGO.UI.Services"
+      xmlns:converters="clr-namespace:SIGO.UI.Converters"
+    Title="Dashboard - SIGO"
+      Background="{StaticResource VeryLightOrangeBrush}"
+      ShowsNavigationUI="False">
+    
+    <Page.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Style x:Key="HeaderActionButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#26FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Page.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Grid Grid.Row="0" Background="#FF8C00" MinHeight="118" VerticalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <StackPanel Grid.Column="0" Grid.RowSpan="2" VerticalAlignment="Center" Margin="16,6,12,6" Orientation="Horizontal" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                <Border Width="96" Height="96" Background="Transparent" CornerRadius="6" Padding="0" Margin="0,0,12,0" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                    <Image x:Name="HeaderLogoImage"
+                           Stretch="Uniform"
+                           UseLayoutRounding="True"
+                           SnapsToDevicePixels="True"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="SIGO" 
+                           FontSize="30" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+                    <TextBlock Text="Sistema Integrado de Gestão Operacional"
+                               FontSize="13"
+                               Foreground="White"
+                               Opacity="0.9"
+                               Margin="0,1,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Grid Grid.Column="1" Grid.RowSpan="2" Margin="0,6,8,6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,0,0">
+                    <TextBlock x:Name="UserNameDisplay" 
+                               Text="Usuário: " 
+                               FontSize="11" 
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Opacity="0.85"/>
+
+                    <TextBlock Text=" • " 
+                               FontSize="11" 
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="4,0,4,0"
+                               Opacity="0.65"/>
+
+                    <TextBlock x:Name="CurrentDateTime"
+                               Text=""
+                               FontSize="11"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Opacity="0.95"/>
+                </StackPanel>
+            </Grid>
+            
+            <WrapPanel Grid.Column="2" Grid.RowSpan="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="8,10,16,10" ItemHeight="36">
+                <!-- BOTÃO SADO (Nova Janela Analítica) -->
+                <Button Content="📊 SADO Analises" 
+                        Style="{StaticResource HeaderActionButtonStyle}"
+                        Click="SadoButton_Click"
+                        Background="#26002244" 
+                        BorderBrush="#80FFFFFF"
+                        FontWeight="Bold"
+                        ToolTip="Sistema de Análise de Dados Operacionais (Matriz OLAP e RDTs)"/>
+
+                <Button Content="📘 Guia" 
+                        Style="{StaticResource HeaderActionButtonStyle}"
+                        Click="GuideButton_Click"
+                        ToolTip="Abrir guia do SIGO com cálculos e referências"/>
+                
+                <Button Content="⚙️ Configurações" 
+                        Style="{StaticResource HeaderActionButtonStyle}"
+                        Click="SettingsButton_Click"
+                        MinWidth="132"/>
+
+                <Button x:Name="InfoButton" 
+                        Style="{StaticResource HeaderActionButtonStyle}"
+                        Click="InfoButton_Click"
+                                                Padding="0"
+                                                HorizontalContentAlignment="Center"
+                                                VerticalContentAlignment="Center"
+                        Width="36" Height="36"
+                                                Margin="0,0,6,0"
+                        ToolTip="Informações do Sistema">
+                    <Path Data="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M11,17H13V11H11V17Z" 
+                                                    Fill="White" Stretch="Uniform" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+                
+                <Button Content="Sair" 
+                        Style="{StaticResource HeaderActionButtonStyle}"
+                        Click="LogoutButton_Click"
+                        FontWeight="SemiBold"
+                        Margin="0"
+                        MinWidth="72"/>
+            </WrapPanel>
+        </Grid>
+        
+        <!-- Conteúdo principal -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Sidebar de navegação com scroll -->
+            <Border Grid.Column="0" Background="White" BorderThickness="0,0,1,0" BorderBrush="#E0E0E0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <!-- Cabeçalho da sidebar -->
+                    <TextBlock Grid.Row="0" Text="MENU" 
+                               FontSize="14" 
+                               FontWeight="Bold" 
+                               Foreground="#FF8C00"
+                               Padding="16,16,16,8"/>
+                    
+                    <!-- ScrollViewer para os itens de menu -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,0,0">
+                        <StackPanel x:Name="MenuItems" Margin="0,0,0,0">
+                            <!-- Os itens de menu serão adicionados por código -->
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            
+            <!-- Área de conteúdo -->
+            <Grid Grid.Column="1">
+                <Frame x:Name="ContentFrame" NavigationUIVisibility="Hidden"/>
+                
+                <!-- Overlay de Loading Global - MINIMALISTA E DINÂMICO -->
+                <Grid Background="#000000AA" 
+                      Visibility="{Binding IsLoading, Source={x:Static local:LoadingService.Instance}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                      ZIndex="1000">
+                    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Border Background="White" 
+                                CornerRadius="12" 
+                                Padding="35,30,35,30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                MinWidth="300"
+                                MaxWidth="400">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="12" 
+                                                  ShadowDepth="3" 
+                                                  Opacity="0.3" 
+                                                  Color="#000000"/>
+                            </Border.Effect>
+                            
+                            <StackPanel>
+                                <!-- Spinner Minimalista - Pulsante -->
+                                <Grid HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center" 
+                                      Width="60" Height="60"
+                                      Margin="0,0,0,20">
+                                    
+                                    <!-- Anel externo animado -->
+                                    <Ellipse Width="60" Height="60" 
+                                             Stroke="#3B82F6" 
+                                             StrokeThickness="3"
+                                             Opacity="1">
+                                        <Ellipse.RenderTransform>
+                                            <RotateTransform x:Name="MainSpinner" Angle="0" CenterX="30" CenterY="30"/>
+                                        </Ellipse.RenderTransform>
+                                        <Ellipse.Triggers>
+                                            <EventTrigger RoutedEvent="Loaded">
+                                                <BeginStoryboard>
+                                                    <Storyboard RepeatBehavior="Forever">
+                                                        <DoubleAnimation 
+                                                            Storyboard.TargetName="MainSpinner"
+                                                            Storyboard.TargetProperty="Angle"
+                                                            From="0" To="360"
+                                                            Duration="0:0:2"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+                                        </Ellipse.Triggers>
+                                    </Ellipse>
+                                    
+                                    <!-- Ponto no topo (indicador visual) -->
+                                    <Ellipse Width="8" Height="8" 
+                                             Fill="#3B82F6"
+                                             Margin="26,0,26,52"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Top"/>
+                                </Grid>
+                                
+                                <!-- Mensagem - Limpa e Simples -->
+                                <TextBlock Text="{Binding LoadingMessage, Source={x:Static local:LoadingService.Instance}}" 
+                                           FontSize="15" 
+                                           FontWeight="Medium"
+                                           Foreground="#1F2937"
+                                           HorizontalAlignment="Center"
+                                           TextAlignment="Center"
+                                           Margin="0,0,0,12"
+                                           TextWrapping="Wrap"/>
+                                
+                                <!-- ProgressBar Minimalista -->
+                                <ProgressBar Visibility="{Binding ShowProgressBar, Source={x:Static local:LoadingService.Instance}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                             Value="{Binding LoadingProgress, Source={x:Static local:LoadingService.Instance}}"
+                                             Height="4"
+                                             Foreground="#3B82F6"
+                                             Background="#EFF6FF"
+                                             Margin="0,0,0,8"/>
+                                
+                                <!-- Percentual - Subtil -->
+                                <TextBlock Visibility="{Binding ShowProgressBar, Source={x:Static local:LoadingService.Instance}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                           HorizontalAlignment="Center"
+                                           FontSize="11"
+                                           Foreground="#9CA3AF">
+                                    <Run>
+                                        <Run.Text>
+                                            <Binding Path="LoadingProgress" Source="{x:Static local:LoadingService.Instance}"/>
+                                        </Run.Text>
+                                    </Run>
+                                    <Run Text="%"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+        
+        <!-- Footer -->
+        <Grid Grid.Row="2" Background="#E67E22">
+            <Grid Margin="20,0,20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding FooterText, Source={x:Static local:BackupStatusService.Instance}}"
+                               Foreground="{Binding FooterForeground, Source={x:Static local:BackupStatusService.Instance}}"
+                               FontSize="11"
+                               VerticalAlignment="Center"/>
+                    <Button Content="Tentar novamente"
+                            Click="RetryBackupButton_Click"
+                            Visibility="{Binding ShowRetry, Source={x:Static local:BackupStatusService.Instance}, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            Margin="10,0,0,0"
+                            Padding="8,2"
+                            Height="22"
+                            FontSize="10"
+                            Background="#22FFFFFF"
+                            Foreground="White"
+                            BorderBrush="#55FFFFFF"
+                            BorderThickness="1"
+                            VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="FooterCompanyText"
+                               Text="SIGO © 2026" 
+                               Foreground="White" 
+                               FontSize="11"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FooterVersionText"
+                               Text=" | Versão V1.9" 
+                               Foreground="White" 
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FooterClock" 
+                               Text="" 
+                               Foreground="White" 
+                               FontSize="11"
+                               Margin="20,0,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

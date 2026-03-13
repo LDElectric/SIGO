@@ -1,0 +1,81 @@
+﻿<Page x:Class="SIGO.UI.Views.DatabaseSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Configurações de Banco de Dados"
+      Background="{StaticResource VeryLightOrangeBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#FFE6CC" BorderThickness="0,0,0,1" Padding="16">
+            <TextBlock Text="Banco de Dados" FontSize="20" FontWeight="Bold" Foreground="#FF8C00"/>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="4" Margin="16" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Banco em uso" FontSize="16" FontWeight="Bold" Foreground="#1D4ED8" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Caminho do banco" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <DockPanel Margin="0,0,0,12">
+                    <Button x:Name="OpenDatabaseFolderButton" Content="Abrir pasta" Width="150" Click="OpenDatabaseFolderButton_Click"/>
+                    <TextBox x:Name="DatabasePathTextBox" Margin="10,0,0,0" IsReadOnly="True" VerticalContentAlignment="Center"/>
+                </DockPanel>
+
+                <TextBlock Text="Este é o arquivo de banco atualmente em uso pela aplicação."
+                           Foreground="#555" TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+                <Separator Margin="0,0,0,16"/>
+
+                <TextBlock Text="Backup automático" FontSize="16" FontWeight="Bold" Foreground="#FF8C00" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Diretório de backup" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <DockPanel Margin="0,0,0,12">
+                    <Button x:Name="ChooseDirectoryButton" Content="Escolher diretório" Width="150" Click="ChooseDirectoryButton_Click"/>
+                    <TextBox x:Name="BackupDirectoryTextBox" Margin="10,0,0,0" IsReadOnly="True" VerticalContentAlignment="Center"/>
+                </DockPanel>
+
+                <TextBlock Text="Ao finalizar e registrar um dia operacional, o backup será gerado/sobrescrito automaticamente com o padrão SIGO_backup_ddMMyyyy.db (arquivo único)."
+                           Foreground="#555" TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                    <Button x:Name="SaveBackupSettingsButton" Content="Salvar diretório" Width="140" Margin="0,0,8,0" Click="SaveBackupSettingsButton_Click"/>
+                    <Button x:Name="TestBackupButton" Content="Gerar backup agora" Width="140" Click="TestBackupButton_Click"/>
+                </StackPanel>
+
+                <Separator Margin="0,0,0,16"/>
+
+                <TextBlock Text="Limpeza de dados operacionais" FontSize="16" FontWeight="Bold" Foreground="#C0392B" Margin="0,0,0,12"/>
+                <TextBlock Text="Esta ação apaga os dados de todas as datas operacionais do banco em uso. Usuários e configurações são preservados."
+                           Foreground="#7A1F1F" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                <Button x:Name="ClearDatabaseButton" Content="Limpar dados operacionais do banco" Width="250" Background="#E74C3C" Foreground="White" Click="ClearDatabaseButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#FFE6CC" BorderThickness="0,1,0,0" Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="Voltar"
+                        Width="100"
+                        Height="34"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="BackButton_Click"/>
+
+                <TextBlock Grid.Column="1"
+                           x:Name="StatusText"
+                           Text=""
+                           Foreground="#2E7D32"
+                           VerticalAlignment="Center"
+                           Margin="12,0,0,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

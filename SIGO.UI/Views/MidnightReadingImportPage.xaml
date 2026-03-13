@@ -1,0 +1,160 @@
+﻿<Page x:Class="SIGO.UI.Views.MidnightReadingImportPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:SIGO.UI.Views"
+    mc:Ignorable="d"
+    d:DesignHeight="800" d:DesignWidth="1200"
+    Title="Importação Histórica de Leituras"
+    Background="#F3F4F6">
+
+    <Page.Resources>
+        <Style x:Key="HeaderButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#3B82F6" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="15,8" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="4" />
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /> <!-- Header -->
+            <RowDefinition Height="Auto" /> <!-- Toolbar -->
+            <RowDefinition Height="*" />    <!-- Preview Grid -->
+            <RowDefinition Height="Auto" /> <!-- Footer -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="MÓDULO DE IMPORTAÇÃO HISTÓRICA" FontSize="24" FontWeight="Bold"
+                Foreground="#111827" />
+            <TextBlock
+                Text="Pré-visualize e selecione as datas para integração com o banco de dados"
+                FontSize="13" Foreground="#6B7280" Margin="0,4,0,0" />
+            <TextBlock
+                Text="Importação focada em leituras e controles operacionais. Campos numéricos não informados serão assumidos como 0 na data operacional."
+                FontSize="12" Foreground="#0F766E" Margin="0,4,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="1" Background="White" Padding="15" CornerRadius="8,8,0,0"
+            BorderBrush="#E5E7EB" BorderThickness="1,1,1,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="📂 Selecionar Excel" x:Name="SelectFilesButton"
+                        Click="SelectFilesButton_Click" Style="{StaticResource HeaderButtonStyle}" />
+                    <Button Content="📝 Exportar Modelo" x:Name="ExportTemplateButton"
+                        Click="ExportTemplate_Click" Style="{StaticResource HeaderButtonStyle}"
+                        Background="#6B7280" Margin="10,0,0,0" />
+                    <Separator Width="1" Margin="15,0" Background="#E5E7EB" />
+                    <TextBlock Text="Total de Datas Encontradas:" VerticalAlignment="Center"
+                        Foreground="#4B5563" Margin="0,0,5,0" />
+                    <TextBlock x:Name="DateCountText" Text="0" VerticalAlignment="Center"
+                        FontWeight="Bold" Foreground="#111827" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="✅ Marcar Todas" x:Name="SelectAllButton"
+                        Click="SelectAllButton_Click" Background="Transparent" Foreground="#2563EB"
+                        BorderThickness="0" Margin="0,0,10,0" />
+                    <Button Content="❌ Desmarcar Todas" x:Name="DeselectAllButton"
+                        Click="DeselectAllButton_Click" Background="Transparent"
+                        Foreground="#EF4444" BorderThickness="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Preview Grid -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E5E7EB" BorderThickness="1">
+            <DataGrid x:Name="PreviewGrid"
+                AutoGenerateColumns="False"
+                HeadersVisibility="Column"
+                GridLinesVisibility="All"
+                HorizontalGridLinesBrush="#F3F4F6"
+                VerticalGridLinesBrush="#F3F4F6"
+                CanUserAddRows="False"
+                IsReadOnly="True"
+                SelectionMode="Extended"
+                FrozenColumnCount="1">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#F9FAFB" />
+                        <Setter Property="Padding" Value="10,8" />
+                        <Setter Property="FontWeight" Value="Bold" />
+                        <Setter Property="BorderThickness" Value="0,0,1,1" />
+                        <Setter Property="BorderBrush" Value="#E5E7EB" />
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <!-- Column Fixed: Item Description -->
+                    <DataGridTextColumn Header="ITEM / DESCRIÇÃO"
+                        Binding="{Binding ItemDescription}" Width="300">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                                <Setter Property="Margin" Value="10,0" />
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Dynamic Columns will be added here via Code-Behind -->
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" Background="White" Padding="15,10" CornerRadius="0,0,8,8"
+            BorderBrush="#E5E7EB" BorderThickness="1,0,1,1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Progress (minimalist: thin bar + percentage) -->
+                <StackPanel x:Name="ProgressContainer" Grid.Row="0" Orientation="Vertical"
+                    Visibility="Collapsed" Margin="0,0,0,8">
+                    <Grid Margin="0,0,0,3">
+                        <TextBlock x:Name="ProgressText" Text="Importando..." Foreground="#9CA3AF"
+                            FontSize="11" />
+                        <TextBlock x:Name="ProgressPercentage" Text="0%" HorizontalAlignment="Right"
+                            Foreground="#059669" FontWeight="SemiBold" FontSize="11" />
+                    </Grid>
+                    <ProgressBar x:Name="ImportProgressBar" Height="4" Minimum="0" Maximum="100"
+                        Value="0"
+                        Foreground="#059669" Background="#E5E7EB" BorderThickness="0" />
+                    <TextBlock x:Name="StatusMessage" Foreground="#059669" FontSize="11"
+                        Margin="0,3,0,0" />
+                </StackPanel>
+
+                <!-- Buttons row -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+                    <Button Content="CANCELAR" x:Name="CancelButton" Click="CancelButton_Click"
+                        Background="Transparent" Foreground="#6B7280" BorderThickness="0"
+                        FontWeight="Bold" Margin="0,0,15,0" />
+                    <Button Content="CONFIRMAR IMPORTAÇÃO" x:Name="ConfirmImportButton"
+                        Click="ConfirmImportButton_Click"
+                        Padding="30,10" Background="#059669" Foreground="White" BorderThickness="0"
+                        FontWeight="Bold">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4" />
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,17 @@
+﻿{
+  "units": [
+    { "geracao": "1200", "potencia": "450", "acumulado_mes": "36.000", "partidas": "2", "tempo_op": "10", "acumulado_h": "150", "horimetro": "23137", "horas_lavagem": "0", "statusClass": "status-red", "statusPercent": 5 },
+    { "geracao": "980", "potencia": "380", "acumulado_mes": "29.000", "partidas": "1", "tempo_op": "9", "acumulado_h": "140", "horimetro": "24251", "horas_lavagem": "97", "statusClass": "status-green", "statusPercent": 90 },
+    { "geracao": "1500", "potencia": "520", "acumulado_mes": "45.000", "partidas": "3", "tempo_op": "11", "acumulado_h": "170", "horimetro": "24079", "horas_lavagem": "167", "statusClass": "status-blue", "statusPercent": 100 }
+  ],
+  "consumos": [
+    { "label": "BAA 901 Energia Ativa - Consumida", "diario": "3,120", "potencia": "0,130", "acumulado": "114.000", "medidor": "114.000" },
+    { "label": "BAA 902 Energia Ativa - Consumida", "diario": "2,950", "potencia": "0,123", "acumulado": "85.000", "medidor": "85.000" }
+  ],
+  "seguranca": {
+    "dias_ambientais": "3896",
+    "acidentes_sem_afastamento": "0",
+    "dias_afastamento": "3568",
+    "acidentes_com_afastamento": "0"
+  }
+}

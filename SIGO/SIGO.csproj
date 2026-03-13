@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SIGO</AssemblyName>
+    <Product>SIGO</Product>
+    <Company>SIGO</Company>
+    <Title>SIGO</Title>
+    <Version>1.9</Version>
+    <AssemblyVersion>1.9.0.0</AssemblyVersion>
+    <FileVersion>1.9.0.0</FileVersion>
+    <InformationalVersion>1.9</InformationalVersion>
+    <RootNamespace>SIGO</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SIGO.Core\\SIGO.Core.csproj" />
+    <ProjectReference Include="..\SIGO.Data\\SIGO.Data.csproj" />
+    <ProjectReference Include="..\SIGO.Auth\\SIGO.Auth.csproj" />
+    <ProjectReference Include="..\SIGO.UI\\SIGO.UI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\\SIGO.UI\\html\**\*">
+      <Link>html\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+
+
+</Project>

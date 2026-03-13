@@ -1,0 +1,17 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:SIGO.UI.Views"
+                    xmlns:converters="clr-namespace:SIGO.UI.Converters">
+
+    <!-- Conversores Globais -->
+    <converters:DifferenceToColorConverter x:Key="DiffColorConverter"/>
+    <converters:BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    <converters:InverseBooleanToVisibilityConverter x:Key="InvBoolToVis"/>
+    <converters:ContextualDecimalConverter x:Key="ContextualDecimalConverter"/>
+    <converters:DynamicDecimalConverter x:Key="DynamicDecimalConverter"/>
+    <converters:EnergyUnitConverter x:Key="EnergyUnitConverter"/>
+    <converters:FuelUnitConverter x:Key="FuelUnitConverter"/>
+    <converters:UnitLabelConverter x:Key="UnitLabelConverter"/>
+    <converters:SmartDecimalConverter x:Key="SmartDecimalConverter"/>
+
+</ResourceDictionary>

@@ -1,0 +1,100 @@
+﻿<Page x:Class="SIGO.UI.Views.ReposicaoOleoDetalhePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Reposição LO - Detalhes por UG" Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Border Grid.Row="0" Background="#2563EB" Padding="20">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="🔧 REPOSIÇÃO DE ÓLEO LUBRIFICANTE - DETALHES POR MOTOR" 
+                               FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="Informações detalhadas diárias por Unidade Geradora" 
+                               FontSize="13" Foreground="#DBEAFE" Margin="0,5,0,0"/>
+                </StackPanel>
+                <Border x:Name="CurrentUGIndicator" Background="#10B981" CornerRadius="8" 
+                        Padding="20,10" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        BorderBrush="#059669" BorderThickness="2">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚡" FontSize="24" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="CurrentUGText" Text="UG-01" 
+                                   FontSize="24" FontWeight="ExtraBold" Foreground="White"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Filtros -->
+        <Border Grid.Row="1" Background="#F9FAFB" Padding="15" BorderBrush="#D1D5DB" BorderThickness="0,0,0,2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="📅 Mês/Ano:" VerticalAlignment="Center" 
+                           FontWeight="SemiBold" FontSize="13" Margin="0,0,10,0"/>
+                <DatePicker Grid.Column="1" x:Name="MonthPicker" SelectedDateChanged="MonthPicker_Changed"
+                            Height="32" VerticalContentAlignment="Center"/>
+
+                <Button Grid.Column="2" Content="← Voltar p/ Visão Geral" Margin="15,0,0,0" Click="GoBackToGeneral_Click"
+                        Height="32" Background="#6B7280" Foreground="White" FontWeight="SemiBold"/>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="StatusText" Text="Selecione uma UG" VerticalAlignment="Center" 
+                               Foreground="#6B7280" FontSize="12" Margin="0,0,15,0"/>
+                    <Button Content="💾 Salvar Tudo" Click="Save_Click" Width="120" Height="32"
+                            Background="#2563EB" Foreground="White" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- TabControl com 20 abas (UG1..UG20) -->
+        <TabControl Grid.Row="2" x:Name="UGTabControl" Background="White" Margin="0" 
+                    SelectionChanged="UGTabControl_SelectionChanged">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Setter Property="Padding" Value="12,8"/>
+                    <Setter Property="Background" Value="#F3F4F6"/>
+                    <Setter Property="Foreground" Value="#374151"/>
+                    <Setter Property="BorderBrush" Value="#D1D5DB"/>
+                    <Setter Property="BorderThickness" Value="1,1,1,0"/>
+                    <Setter Property="Margin" Value="0,0,2,0"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#2563EB"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="ExtraBold"/>
+                            <Setter Property="FontSize" Value="15"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3B82F6"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </TabControl.Resources>
+            <!-- Abas geradas dinamicamente no code-behind -->
+        </TabControl>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" Background="#1F2937" Padding="15">
+            <Grid>
+                <TextBlock x:Name="FooterText" Text="✓ Aguardando ação do usuário" Foreground="#9CA3AF"/>
+                <TextBlock Text="Nível Máx padrão: 22cm (editável por linha)" Foreground="#9CA3AF" HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
