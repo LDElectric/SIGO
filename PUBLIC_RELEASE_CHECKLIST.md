@@ -8,6 +8,10 @@ GitHub repository names cannot contain spaces. Use a valid slug such as:
 
 - SIGO-Sistema-Interligado-de-Gestao-de-dados-Operacionais
 
+Current published repository:
+
+- https://github.com/LDElectric/SIGO
+
 ## 2. Source and security hardening
 
 - [x] Default hardcoded admin credential removed
@@ -29,20 +33,21 @@ GitHub repository names cannot contain spaces. Use a valid slug such as:
 
 ## 5. Manual final steps (GitHub account required)
 
-- [ ] Create the GitHub repository (empty, no auto-generated files)
-- [ ] Configure git identity if not set:
+- [x] Create the GitHub repository (empty, no auto-generated files)
+- [x] Configure git identity if not set:
   - `git config --global user.name "YOUR_NAME"`
   - `git config --global user.email "YOUR_EMAIL"`
-- [ ] Commit local repository:
+- [x] Commit local repository:
   - `git commit -m "chore: first public release"`
-- [ ] Set main branch and remote:
+- [x] Set main branch and remote:
   - `git branch -M main`
   - `git remote add origin https://github.com/<YOUR_USER>/SIGO-Sistema-Interligado-de-Gestao-de-dados-Operacionais.git`
-- [ ] Push:
+- [x] Push:
   - `git push -u origin main`
 
 ## 6. Recommended post-publish actions
 
 - [ ] Enable branch protection for `main`
 - [ ] Add repository topics and description
-- [ ] Create first release tag
+- [x] Create first release tag
+  - `v1.0.0`
